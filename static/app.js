@@ -110,7 +110,16 @@ const tabBtn = (id, label) => `<button class="tab ${S.tab === id ? "active" : ""
 function renderTab() {
   clearInterval(S.poll); S.poll = null;
   if (!S.clientId && S.tab !== "admin" && S.tab !== "ops") { $("#main").innerHTML = `<div class="card">No client workspace is assigned to you in this firm.</div>`; return; }
-  ({ docs: renderDocs, ask: renderAsk, admin: renderAdmin, ops: renderOps })[S.tab]();
+  const tab = S.tab, client = S.clientId;
+  $("#main").innerHTML = `<div class="card muted">Loading...</div>`;
+  Promise.resolve()
+    .then(() => ({ docs: renderDocs, ask: renderAsk, admin: renderAdmin, ops: renderOps })[tab]())
+    .catch((err) => {
+      if (S.tab !== tab || S.clientId !== client) return; // user already moved on
+      $("#main").innerHTML = `<div class="card"><div class="err">Could not load this tab: ${esc(err.message || String(err))}</div>
+        <button class="btn ghost small" id="retry-tab" style="margin-top:8px">Try again</button></div>`;
+      $("#retry-tab").onclick = renderTab;
+    });
 }
 
 // ------------------------------------------------------------------ documents
