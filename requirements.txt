@@ -1,0 +1,10 @@
+fastapi==0.142.2
+starlette==1.7.0
+uvicorn==0.54.0
+python-multipart==0.0.34
+pydantic==2.13.5
+pymupdf==2.2
+rapidocr==3.10.1
+onnxruntime==1.32.0
+pillow==13.0.0
+numpy==2.5.5

@@ -1,0 +1,10 @@
+# Caddy obtains and renews a Let's Encrypt certificate for PD_DOMAIN automatically.
+# With no DNS name of your own, <public-ip-with-dashes>.sslip.io resolves to the VM.
+{$PD_DOMAIN} {
+	encode gzip
+	request_body {
+		# 20 files x 25 MB is the app's own batch limit; anything larger is cut off here.
+		max_size 520MB
+	}
+	reverse_proxy app:7860
+}

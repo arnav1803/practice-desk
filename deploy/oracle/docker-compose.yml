@@ -1,0 +1,60 @@
+# Backend on an Oracle Cloud VM. Run from this directory:  docker compose up -d --build
+#
+#   caddy  :80/:443  HTTPS (Let's Encrypt) -> app:7860
+#   app              API only (PD_START_WORKERS=0); seeds the demo on first start
+#   worker           job workers (extraction/OCR + indexing) at nice 19, so OCR never starves the API
+#
+# app and worker share the pd-data volume: the SQLite database (WAL), blobs and page renders.
+x-app: &app
+  image: practice-desk:latest
+  restart: unless-stopped
+  env_file: .env
+  volumes:
+    - pd-data:/data
+
+services:
+  app:
+    <<: *app
+    build:
+      context: ../..
+    environment:
+      PD_DATA_DIR: /data
+      PORT: "7860"
+      PD_START_WORKERS: "0"
+    expose:
+      - "7860"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:7860/api/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  worker:
+    <<: *app
+    depends_on:
+      - app
+    environment:
+      PD_DATA_DIR: /data
+      PD_SEED_DEMO: "0"
+    command: ["nice", "-n", "19", "python", "-m", "app.worker"]
+    stop_grace_period: 20s
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      PD_DOMAIN: ${PD_DOMAIN:?set PD_DOMAIN in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  pd-data:
+  caddy-data:
+  caddy-config:

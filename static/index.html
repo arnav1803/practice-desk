@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice Desk</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div id="app"></div>
+  <div id="viewer" class="viewer hidden" role="dialog" aria-modal="true">
+    <div class="viewer-card">
+      <div class="viewer-head">
+        <div id="viewer-title"></div>
+        <button class="btn ghost" id="viewer-close" aria-label="Close">Close</button>
+      </div>
+      <div class="viewer-body">
+        <div class="viewer-img"><img id="viewer-img" alt="Source page with highlighted evidence"></div>
+        <div class="viewer-side" id="viewer-side"></div>
+      </div>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
