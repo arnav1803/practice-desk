@@ -12,7 +12,8 @@ Each firm is a tenant and each client is a sealed workspace. Both boundaries are
 
 - **Live demo:** <https://practice-desk-three.vercel.app>. Demo logins are listed on the sign-in page (password
   `demo-pass-2026`). The UI is on Vercel and the API on an Oracle Cloud Always Free VM; see [Deploy](#deploy).
-- **Commit:** _SHA of the reviewed commit to be added after publishing_
+- **Repository:** <https://github.com/arnav1803/practice-desk>
+- **Commit:** [`6b7aaf0d26ff539aab1a1f7706ba220931734bc5`](https://github.com/arnav1803/practice-desk/commit/6b7aaf0d26ff539aab1a1f7706ba220931734bc5) (code reviewed and deployed; later commits only touch this README)
 - **Docs:** [HLD/](HLD/README.md) · [LLD/](LLD/README.md) · [API contract](LLD/api.md) · [Evaluation](EVALUATION.md)
 
 ## Quick start
